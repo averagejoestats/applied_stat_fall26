@@ -49,6 +49,9 @@ format_raw_season_data <- function( dat, include_playoffs = FALSE ){
                 dat$away_yards[j] <- dat$YdsL[j]
                 dat$outcome[j] <- 1
             }
+            if( dat$home_points[j] == dat$away_points[j] & !is.na(dat$home_points[j]) ){
+                dat$outcome[j] <- 0.5
+            }
         } 
     }
     

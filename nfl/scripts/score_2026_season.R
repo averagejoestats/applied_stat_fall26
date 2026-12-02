@@ -25,9 +25,13 @@ names( scores ) <- paste0("group",1:ngroups)
 
 home_win <- which( groups$outcome == 1 )
 away_win <- which( groups$outcome == 0 )
+tie <- which( groups$outcome == 0.5 )
 for(j in 1:ngroups){
     probs <- groups[[paste0("group",j)]]
-    scores[j] <- sum( log( probs[home_win] ) ) + sum( log( 1 - probs[away_win] ) )
+    scores[j] <-
+        sum( log( probs[home_win] ) ) +
+        sum( log( 1 - probs[away_win] ) ) +
+        sum( 1/2*log( probs[tie] ) + 1/2*log( 1 - probs[tie] ) )
 }
 
 # print the scores
@@ -42,6 +46,8 @@ for(j in 1:ngroups){
     probs <- groups[[paste0("group",j)]]
     groups[[ paste0("score",j) ]][ home_win ] <- log( probs[home_win] )
     groups[[ paste0("score",j) ]][ away_win ] <- log( 1 - probs[away_win] )
+    groups[[ paste0("score",j) ]][ tie      ] <- 
+	    1/2*log( 1 - probs[tie] ) + 1/2*log( probs[tie] )
 }
 
 # plot the scores
@@ -53,4 +59,4 @@ for(j in 1:9){
 }
 legend("bottomleft", legend = 1:9, pch = 1, col = cols )
 
-    
+
